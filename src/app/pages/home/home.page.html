@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Citas Célebres</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngIf="randomCita">
+    <ion-card-header>
+      <ion-card-title>cita del dia</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p style="font-size: 1.2em; font-style: italic;">"{{ randomCita.text }}"</p>
+      <p style="font-size: 0.8em; font-style: italic;">{{ randomCita.autor }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div style="display: flex; gap: 10px; margin-top: 20px;">
+    <ion-button expand="block" (click)="loadRandomCita()">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Nueva Cita
+    </ion-button>
+
+    <ion-button *ngIf="allowDelete" expand="block" color="danger" (click)="deleteCita()">
+      <ion-icon slot="start" name="trash-outline"></ion-icon>
+      Eliminar
+    </ion-button>
+  </div>
+
+  <div style="margin-top: 30px;">
+    <ion-button expand="block" color="medium" [routerLink]="['/citas']">
+      Gestionar Citas
+    </ion-button>
+
+    <ion-button expand="block" color="medium" [routerLink]="['/settings']">
+      Configuración
+    </ion-button>
+  </div>
+</ion-content>

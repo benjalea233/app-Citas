@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/home']">Volver</ion-button>
+    </ion-buttons>
+    <ion-title>Gestion de Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">  
+  <h2>Agregar nueva cita</h2>
+  <app-cita-form (citaSubmitted)="addCita($event)"></app-cita-form>
+
+  <h2 style="margin-top: 40px;">Citas Existentes</h2>
+  <ion-list>
+    <ion-item *ngFor="let cita of citas">
+      <ion-label>
+        <h3>{{ cita.autor }}</h3>
+        <p>{{ cita.text }}</p>
+      </ion-label>
+      <ion-button slot="end" color="danger" (click)="deleteCita(cita.id!)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,29 @@
+<form [formGroup]="citaForm" (ngSubmit)="onSubmit()">
+  <ion-item>
+    <ion-label position="floating">Autor</ion-label>
+    <ion-input formControlName="autor" type="text"></ion-input>
+  </ion-item>
+
+  <div *ngIf="citaForm.get('autor')?.invalid && citaForm.get('autor')?.touched" style="color: red; margin-left: 15px;">
+    <small *ngIf="citaForm.get('autor')?.errors?.['required']">el autor es necesario</small>
+    <small *ngIf="citaForm.get('autor')?.errors?.['minlength']">el autor debe contener al menos 2 caracteres</small>
+  </div>
+
+  <ion-item>
+    <ion-label position="floating">Cita/Frase</ion-label>
+    <ion-textarea formControlName="text" rows="4"></ion-textarea>
+  </ion-item>
+
+  <div *ngIf="citaForm.get('text')?.invalid && citaForm.get('text')?.touched" style="color: red; margin-left: 15px;">
+    <small *ngIf="citaForm.get('text')?.errors?.['required']">la cita es necesaria</small>
+    <small *ngIf="citaForm.get('text')?.errors?.['minlength']">la cita debe contener al menos 5 caracteres</small>
+  </div>
+
+  <ion-button 
+    expand="block" 
+    type="submit" 
+    [disabled]="!citaForm.invalid"
+    style="margin-top: 20px;">
+    {{ cita ? 'Actualizar' : 'agregar' }} Cita
+  </ion-button>
+</form>

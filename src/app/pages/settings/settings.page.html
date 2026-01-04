@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/home']">Volver</ion-button>
+    </ion-buttons>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-toggle [(ngModel)]="allowDeleteInHome" justify="space-between">
+      <ion-label>Permitir borrar citas en el inicio</ion-label>
+    </ion-toggle>
+  </ion-item>
+
+  <p style="color: gray; font-size: 0.9em; margin-left: 15px;">
+    Cuando esta opción esté activada podrás eliminar las citas directamente desde la página de inicio.
+  </p>
+
+  <ion-button expand="block" style="margin-top: 40px;" (click)="saveSettings()">
+    Guardar Configuración
+  </ion-button>
+</ion-content>
